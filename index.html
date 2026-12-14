@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <title>For you ♥</title>
-<meta name="claude:search" content="A romantic photo-timeline website that opens with an animated envelope and a handwritten note, with soft music-box background music. The reader scrolls through six illustrated chapters of photos with polaroid captions, a photo viewer, flip cards, a playful quiz and a closing love letter. Pink, cream and handwritten type, like a digital scrapbook or love letter.">
+<meta name="claude:search" content="A romantic letter website that opens with an animated envelope and a handwritten note, with Jutti Meri playing in the background, a confession, flip cards, a quiz and a final love letter.">
 <meta name="theme-color" content="#f6e3e3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,71 +239,10 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
 <header class="hero" id="top">
   <p class="kick">the story of us</p>
   <h1>The Cutie <em>&amp;</em> Arush</h1>
-  <div class="hero-strip">
-    <img src="img/s/p03.jpg" alt="The two of us">
-    <img src="img/s/p34.jpg" alt="You in the white sari with roses">
-    <img src="img/s/p58.jpg" alt="You in the obsessed tee">
-    <img src="img/s/p87.jpg" alt="You in the hoodie">
-  </div>
   <p class="since">since october 2023</p>
   <p class="scroll-cue">scroll ↓</p>
 </header>
 
-<main class="timeline">
-
-  <!-- I -->
-  <section class="chapter" style="--accent:#d9a021">
-    <div class="dot reveal">I</div>
-    <div class="ch-head reveal"><p class="ch-kick">when it got real</p><h2 class="ch-title">The Cutie Chapter</h2></div>
-    <div class="feat" data-feat="c1"></div>
-    <div class="grid" data-grid="c1"></div>
-  </section>
-
-  <!-- II -->
-  <section class="chapter" style="--accent:#c8243b">
-    <div class="dot reveal">II</div>
-    <div class="ch-head reveal"><p class="ch-kick">red sweater season</p><h2 class="ch-title">Diva Season</h2></div>
-    <div class="feat" data-feat="c2"></div>
-    <div class="grid" data-grid="c2"></div>
-  </section>
-
-  <!-- III -->
-  <section class="chapter" style="--accent:#5b4aa0">
-    <div class="dot reveal">III</div>
-    <div class="ch-head reveal"><p class="ch-kick">the white sari &amp; the black leather jacket</p><h2 class="ch-title">The PITTI Season</h2></div>
-    <div class="feat" data-feat="c3"></div>
-    <div class="grid" data-grid="c3"></div>
-  </section>
-
-  <!-- IV -->
-  <section class="chapter" style="--accent:#6f7046">
-    <div class="dot reveal">IV</div>
-    <div class="ch-head reveal"><p class="ch-kick">smart, mature… and sometimes adorably not</p><h2 class="ch-title">The Hottie Period</h2></div>
-    <div class="feat" data-feat="c4"></div>
-    <div class="grid" data-grid="c4"></div>
-  </section>
-
-  <!-- V -->
-  <section class="chapter" style="--accent:#3478b0">
-    <div class="dot reveal">V</div>
-    <div class="ch-head reveal"><p class="ch-kick">a whole new city, together</p><h2 class="ch-title">Our Bangalore</h2></div>
-    <div class="feat" data-feat="c5"></div>
-    <div class="grid" data-grid="c5b"></div>
-    <div class="grid" data-grid="c5c"></div>
-  </section>
-
-  <!-- VI -->
-  <section class="chapter" style="--accent:#8a2f45">
-    <div class="dot reveal">VI</div>
-    <div class="ch-head reveal"><p class="ch-kick">the everyday stuff</p><h2 class="ch-title">Back Home</h2></div>
-    <div class="vid-wrap reveal">
-      <div class="phone"><video id="vid" src="img/v01.mp4" poster="img/v01.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
-      <button class="vid-btn" id="vidBtn">🔊 tap for sound</button>
-    </div>
-    <div class="feat" data-feat="c6"></div>
-    <div class="grid" data-grid="c6"></div>
-  </section>
-</main>
 
 <!-- ========== ABOUT ME (briefly) ========== -->
 <section class="band me">
@@ -362,64 +301,10 @@ footer{text-align:center;font-size:13px;color:#fff;padding:0 0 40px;background:#
 <div class="song-frame" aria-hidden="true"><div id="yt"></div></div>
 
 <!-- ========== LIGHTBOX ========== -->
-<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <button class="x" aria-label="Close">✕</button>
-  <button class="prev" aria-label="Previous">‹</button>
-  <img id="lbImg" alt="">
-  <div class="lb-cap" id="lbCap"></div>
   <button class="next" aria-label="Next">›</button>
 </div>
 
 <script>
-/* ---------------- photos ---------------- */
-const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>"p"+String(a+i).padStart(2,"0"));
-const CH={
-  c1:{name:"The Cutie Chapter",ids:range(1,9),feat:{p03:"the two of us",p08:"this face",p09:"a flower for the table"}},
-  c2:{name:"Diva Season",ids:range(10,21),feat:{p15:"shine bright (you did)",p17:"red is your colour",p20:"earmuff era"}},
-  c3:{name:"The PITTI Season",ids:[...range(22,38),"p80"],feat:{p26:"festival night",p35:"that smile",p38:"sari + leather jacket = iconic"}},
-  c4:{name:"The Hottie Period",ids:range(39,47),feat:{p43:"unfair, honestly",p45:"caught you smiling",p46:"the little kick"}},
-  c5b:{name:"Our Bangalore",ids:[...range(59,72),"p81"]},
-  c5c:{name:"Our Bangalore",ids:[...range(73,79),"p82"]},
-  c6:{name:"Back Home",ids:[...range(48,58),...range(83,89)],feat:{p58:"obsessed (accurate)",p56:"this laugh",p87:"hoodie season"}}
-};
-// Bangalore's three featured photos are pulled from its sub-galleries
-const C5FEAT={p69:"balcony days",p67:"gallery day",p74:"city nights"};
-const ROT=[-4,3,-2,5,-3];
-const LANDSCAPE=["p44","p60","p61","p62","p67","p68","p75","p77","p79"];
-const ALL=[]; // global order for the lightbox
-function addToAll(id,chName,cap){ALL.push({id,ch:chName,cap:cap||""});return ALL.length-1}
-function fig(id,idx){
-  const f=document.createElement("figure");f.dataset.i=idx;
-  const land=LANDSCAPE.includes(id);
-  f.innerHTML=`<img src="img/s/${id}.jpg" loading="lazy" decoding="async" width="${land?640:480}" height="${land?480:640}" alt="${CHN(id)}, photo">`;
-  return f;
-}
-function CHN(id){for(const k in CH){if(CH[k].ids.includes(id))return CH[k].name}return""}
-function polaroid(id,cap,idx,r){
-  const f=document.createElement("figure");f.className="polaroid reveal";f.dataset.i=idx;f.style.transform=`rotate(${r}deg)`;
-  f.innerHTML=`<img src="img/s/${id}.jpg" loading="lazy" decoding="async" alt="${cap}"><figcaption></figcaption>`;
-  return f;
-}
-function build(){
-  const order=["c1","c2","c3","c4","c5","c6"];
-  for(const key of order){
-    const featEl=document.querySelector(`[data-feat="${key}"]`);
-    let feat=key==="c5"?C5FEAT:CH[key].feat; let n=0;
-    const name=key==="c5"?"Our Bangalore":CH[key].name;
-    for(const id in feat){ featEl.appendChild(polaroid(id,feat[id],addToAll(id,name,feat[id]),ROT[n++%ROT.length])); }
-    const grids=key==="c5"?["c5b","c5c"]:[key];
-    for(const g of grids){
-      const el=document.querySelector(`[data-grid="${g}"]`);
-      for(const id of CH[g].ids){ if(feat[id])continue; el.appendChild(fig(id,addToAll(id,CH[g].name))); }
-    }
-  }
-}
-build();
-
-/* sanity: every photo exactly once */
-(function(){const seen=ALL.map(a=>a.id);const want=range(1,89);const missing=want.filter(x=>!seen.includes(x));const dup=seen.filter((x,i)=>seen.indexOf(x)!==i);if(missing.length||dup.length)console.warn("photo check",{missing,dup});})();
-
-
 /* ---------------- music ---------------- */
 let musicWasOn=false;
 const Music=(()=>{
@@ -559,13 +444,6 @@ addEventListener("scroll",()=>{const h=document.documentElement;prog.style.width
 /* ---------------- flip cards ---------------- */
 document.querySelectorAll(".card").forEach(c=>{c.addEventListener("click",e=>{c.classList.toggle("flip");if(c.classList.contains("flip"))burst(e.clientX,e.clientY,5)});c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.click()}})});
 
-/* ---------------- video ---------------- */
-const vid=document.getElementById("vid"), vidBtn=document.getElementById("vidBtn");
-vidBtn.addEventListener("click",()=>{
-  if(vid.muted){ musicWasOn=Music.on; if(musicWasOn)Music.pause(); vid.muted=false; vid.currentTime=0; vid.play(); vidBtn.textContent="🔇 mute"; }
-  else { vid.muted=true; vidBtn.textContent="🔊 tap for sound"; if(musicWasOn)Music.play(); }
-});
-
 /* ---------------- quiz ---------------- */
 const QS=[
   {q:"Who's the smarter one in this relationship?",a:["Me","Arush"],ok:0,res:"Correct. It's not even close."},
@@ -590,17 +468,6 @@ function showQ(){
 qNext.addEventListener("click",()=>{ if(qi<QS.length-1) qi++; else {qi=0;qNext.textContent="next →"} showQ(); });
 showQ();
 
-/* ---------------- lightbox ---------------- */
-const lb=document.getElementById("lb"), lbImg=document.getElementById("lbImg"), lbCap=document.getElementById("lbCap"); let cur=0;
-function lbShow(i){cur=(i+ALL.length)%ALL.length;const p=ALL[cur];lbImg.src=`img/l/${p.id}.jpg`;lbImg.alt=p.cap||p.ch;lbCap.innerHTML=(p.cap?`<b>${p.cap}</b>`:"")+`${p.ch} · ${cur+1} / ${ALL.length}`;
-  [cur+1,cur-1].forEach(j=>{const q=ALL[(j+ALL.length)%ALL.length];new Image().src=`img/l/${q.id}.jpg`})}
-document.addEventListener("click",e=>{const f=e.target.closest("figure[data-i]");if(f){lbShow(+f.dataset.i);lb.classList.add("show");document.body.style.overflow="hidden"}});
-function lbClose(){lb.classList.remove("show");document.body.style.overflow=""}
-lb.querySelector(".x").onclick=lbClose; lb.querySelector(".prev").onclick=()=>lbShow(cur-1); lb.querySelector(".next").onclick=()=>lbShow(cur+1);
-lb.addEventListener("click",e=>{if(e.target===lb)lbClose()});
-addEventListener("keydown",e=>{if(!lb.classList.contains("show"))return;if(e.key==="Escape")lbClose();if(e.key==="ArrowRight")lbShow(cur+1);if(e.key==="ArrowLeft")lbShow(cur-1)});
-let tx=null; lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
-lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>45)lbShow(cur+(dx<0?1:-1));tx=null});
 /* ---------------- our song (YouTube) ---------------- */
 const SONG={hook:170,cut:207};
 window.onYouTubeIframeAPIReady=function(){
